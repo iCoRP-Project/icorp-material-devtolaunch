@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生成AIによるバイブコーディングとWebアプリケーションの公開</title>
+<meta name="description" content="生成AIに話しかけるようにWebアプリケーションを作り、インターネット上に公開するまでを6つの章で学ぶロードマップ型の教材です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/src/styles/main.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body data-route="home">
+
+<header class="top">
+  <div class="top-in">
+    <div class="crumbs">
+      <a class="crumb" href="#home">
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+        <span id="crumb-home">生成AIによるバイブコーディングとWebアプリケーションの公開</span>
+      </a>
+      <span class="crumb-current" id="crumb-current"></span>
+    </div>
+    <span class="meter" title="完了した手順の数">
+      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="15.9"/>
+        <circle id="ring-fill" cx="18" cy="18" r="15.9" pathLength="100"/>
+      </svg>
+      <span id="count">0/45</span>
+    </span>
+    <button class="btn-quiet" type="button" id="terms-open">用語集</button>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="章の一覧">
+    <ol>
+      <li data-track="intro"><a href="#intro"><span class="node">始</span><span class="lbl">はじめに</span></a></li>
+      <li data-track="ch1"><a href="#ch1" aria-label="第1章"><span class="node">1</span><span class="lbl">GitHubのアカウントを作る</span></a></li>
+      <li data-track="ch2"><a href="#ch2" aria-label="第2章"><span class="node">2</span><span class="lbl">Vercelのアカウントを作る</span></a></li>
+      <li data-track="ch3"><a href="#ch3" aria-label="第3章"><span class="node">3</span><span class="lbl">Google AI Studioを使い始める</span></a></li>
+      <li data-track="ch4"><a href="#ch4" aria-label="第4章"><span class="node">4</span><span class="lbl">Google AI Studioでアプリを作る</span></a></li>
+      <li data-track="ch5"><a href="#ch5" aria-label="第5章"><span class="node">5</span><span class="lbl">アプリをGitHubにアップロードする</span></a></li>
+      <li data-track="ch6"><a href="#ch6" aria-label="第6章"><span class="node">6</span><span class="lbl">リポジトリをVercelで公開する</span></a></li>
+      <li data-track="check"><a href="#check"><span class="node">振</span><span class="lbl">振り返りチェックリスト</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ロードマップ -->
+    <section id="home" data-view>
+      <div class="hero">
+        <h1>
+          <span class="line"><span>生成AIによる</span></span>
+          <span class="line"><span><em>バイブコーディング</em>と</span></span>
+          <span class="line"><span>Webアプリケーションの公開</span></span>
+        </h1>
+        <p class="lead">生成AIに話しかけるようにアプリを作る「バイブコーディング」で、Webアプリケーションを作り、インターネット上に公開するまでの流れを、画面操作（GUI）だけで体験します。プログラミングの経験がなくても進められます。</p>
+        <div class="next-card">
+          <div class="next-text">
+            <span id="next-kicker">最初のステップ</span>
+            <span id="next-title">はじめに：全体の流れと準備するものを確認する</span>
+            <span class="facts">全6章・45手順</span>
+          </div>
+          <a class="btn" id="resume" href="#intro"><span id="resume-label">はじめる</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        </div>
+        <p class="colophon">発行元：iCoRPプロジェクト　発行：2026年11月</p>
+      </div>
+
+      <div class="route">
+        <section class="leg">
+          <div class="leg-label"><b>導入</b><small>教材の全体像をつかむ</small></div>
+          <ol>
+          <li class="stop" data-track="intro"><a href="#intro">
+            <span class="node">始</span>
+            <span class="stop-b">
+              <span class="stop-t">はじめに</span>
+              <span class="stop-d">全体の流れ、用語、準備するものを確認します。</span>
+              
+            </span>
+          </a></li>
+          </ol>
+        </section>
+        <section class="leg">
+          <div class="leg-label"><b>準備</b><small>使うサービスのアカウントをそろえる</small></div>
+          <ol>
+          <li class="stop" data-track="ch1"><a href="#ch1">
+            <span class="node">1</span>
+            <span class="stop-b">
+              <span class="stop-k">第1章</span>
+              <span class="stop-t">GitHubのアカウントを作る</span>
+              <span class="stop-d">プログラムのファイルを保存・共有するGitHubに登録します。</span>
+              <span class="stop-m"><span class="svc">GitHub</span><span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          <li class="stop" data-track="ch2"><a href="#ch2">
+            <span class="node">2</span>
+            <span class="stop-b">
+              <span class="stop-k">第2章</span>
+              <span class="stop-t">Vercelのアカウントを作る（GitHub連携）</span>
+              <span class="stop-d">第1章のGitHubアカウントを使って、公開に使うVercelに登録します。</span>
+              <span class="stop-m"><span class="svc">Vercel</span><span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          <li class="stop" data-track="ch3"><a href="#ch3">
+            <span class="node">3</span>
+            <span class="stop-b">
+              <span class="stop-k">第3章</span>
+              <span class="stop-t">Google AI Studioを使い始める</span>
+              <span class="stop-d">Googleアカウントでログインし、Geminiを試せる状態にします。</span>
+              <span class="stop-m"><span class="svc">Google AI Studio</span><span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          </ol>
+        </section>
+        <section class="leg">
+          <div class="leg-label"><b>開発</b><small>AIに伝えてアプリを作る</small></div>
+          <ol>
+          <li class="stop" data-track="ch4"><a href="#ch4">
+            <span class="node">4</span>
+            <span class="stop-b">
+              <span class="stop-k">第4章</span>
+              <span class="stop-t">Google AI Studioでアプリを作る</span>
+              <span class="stop-d">作りたいものを日本語で伝え、Buildモードでアプリを生成して修正を重ねます。</span>
+              <span class="stop-m"><span class="svc">Google AI Studio</span><span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          </ol>
+        </section>
+        <section class="leg">
+          <div class="leg-label"><b>公開</b><small>インターネット上で使えるようにする</small></div>
+          <ol>
+          <li class="stop" data-track="ch5"><a href="#ch5">
+            <span class="node">5</span>
+            <span class="stop-b">
+              <span class="stop-k">第5章</span>
+              <span class="stop-t">作ったアプリをGitHubにアップロードする</span>
+              <span class="stop-d">ZIPで書き出したアプリを、GitHubのリポジトリに入れます。</span>
+              <span class="stop-m"><span class="svc">Google AI Studio</span><span class="svc">GitHub</span><span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          <li class="stop" data-track="ch6"><a href="#ch6">
+            <span class="node">6</span>
+            <span class="stop-b">
+              <span class="stop-k">第6章</span>
+              <span class="stop-t">GitHubのリポジトリをVercelで公開する</span>
+              <span class="stop-d">Vercelでデプロイし、誰でも開ける「〜.vercel.app」のURLを手に入れます。</span>
+              <span class="stop-m"><span class="svc">GitHub</span><span class="svc">Vercel</span><span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          </ol>
+        </section>
+        <section class="leg">
+          <div class="leg-label"><b>確認</b><small>やり残しがないか見直す</small></div>
+          <ol>
+          <li class="stop" data-track="check"><a href="#check">
+            <span class="node">振</span>
+            <span class="stop-b">
+              <span class="stop-t">振り返りチェックリスト</span>
+              <span class="stop-d">やり残しがないか9項目で確認します。演習用APIキーの削除もここで確かめます。</span>
+              <span class="stop-m"> <span class="status" data-status></span></span>
+            </span>
+          </a></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- はじめに -->
+    <section id="intro" class="page" data-view data-title="はじめに">
+      <p class="kicker">はじめに</p>
+      <h1 tabindex="-1">この教材で体験すること</h1>
+      <p class="intro-p">この教材では、生成AIに話しかけるようにアプリを作る「バイブコーディング」で、Webアプリケーションを作り、インターネット上に公開するまでの流れを、画面操作（GUI）だけで体験します。プログラミングの経験がなくても進められます。</p>
+
+      <h2>全体の流れ</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">章</th><th scope="col">内容</th><th scope="col">使うサービス</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="#ch1">GitHubのアカウントを作る</a></td><td>GitHub</td></tr>
+            <tr><td>2</td><td><a href="#ch2">Vercelのアカウントを作る（GitHub連携）</a></td><td>Vercel</td></tr>
+            <tr><td>3</td><td><a href="#ch3">Google AI Studioを使い始める</a></td><td>Google AI Studio</td></tr>
+            <tr><td>4</td><td><a href="#ch4">Google AI Studioでアプリを作る</a></td><td>Google AI Studio</td></tr>
+            <tr><td>5</td><td><a href="#ch5">作ったアプリをGitHubにアップロードする</a></td><td>Google AI Studio / GitHub</td></tr>
+            <tr><td>6</td><td><a href="#ch6">GitHubのリポジトリをVercelで公開する</a></td><td>GitHub / Vercel</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>用語ミニ解説</h2>
+      <dl class="terms" id="terms-src">
+        <div><dt>バイブコーディング</dt><dd>作りたいものを自然な言葉でAIに伝え、AIにコードを書いてもらう開発スタイル</dd></div>
+        <div><dt>GitHub</dt><dd>プログラムのファイルをオンラインで保存・共有するサービス</dd></div>
+        <div><dt>リポジトリ</dt><dd>GitHub上で1つのプロジェクトのファイルをまとめて保管する「箱」</dd></div>
+        <div><dt>コミット</dt><dd>ファイルの変更をリポジトリに記録・反映すること</dd></div>
+        <div><dt>Vercel</dt><dd>GitHubにあるプログラムを、Web上で誰でも見られる状態にする（デプロイする）サービス</dd></div>
+        <div><dt>デプロイ</dt><dd>作ったアプリをインターネット上で使える状態にすること</dd></div>
+        <div><dt>APIキー</dt><dd>自分のアプリからAI（Gemini）を呼び出すための「鍵」。他人に知られてはいけない</dd></div>
+        <div><dt>環境変数</dt><dd>APIキーなどの秘密の値を、コードに直接書かずにアプリへ渡すための仕組み</dd></div>
+      </dl>
+
+      <h2>準備するもの</h2>
+      <ul class="points">
+        <li>パソコン（Windows / Mac）とWebブラウザ（Google Chrome推奨）</li>
+        <li>普段確認できるメールアドレス</li>
+        <li>Googleアカウント（Gmailなど）</li>
+        <li>（必要に応じて）SMSを受け取れるスマートフォン</li>
+      </ul>
+      <div class="warn"><b>注意</b>各サービスの画面の表示名やボタンの位置は、サービスの更新で変わることがあります。表示が少し違っても、同じ意味のボタンを探して進めてください。</div>
+
+      <div class="pager">
+        <a class="next" href="#ch1"><small>次へ</small>第1章 GitHubのアカウントを作る</a>
+      </div>
+    </section>
+
+    <!-- 第1章 -->
+    <section id="ch1" class="page" data-view data-chapter data-title="第1章 GitHubのアカウントを作る">
+      <p class="kicker"><span>第1章</span><span>GitHub</span><span class="prog" data-prog></span></p>
+      <h1 tabindex="-1">GitHubのアカウントを作る</h1>
+      <div class="steps-bar"><button class="btn-quiet" type="button" data-toggle-all>すべて開く</button></div>
+      <ol class="steps">
+        <li><div class="sb"><h3>GitHubのサイトを開く</h3><p>ブラウザで <a href="https://github.com/signup" target="_blank" rel="noopener">https://github.com/signup</a> にアクセスします（トップページ <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a> の右上「Sign up」からでも同じ画面に進めます）。Googleアカウントで登録したい場合は「Continue with Google」を選ぶこともできます。</p></div></li>
+        <li><div class="sb"><h3>メールアドレスを入力する</h3><p>「Email」欄に登録用のメールアドレスを入力します。後で確認コードが届くので、普段確認できるアドレスを使いましょう。長く使う個人のアドレスがおすすめです。</p></div></li>
+        <li><div class="sb"><h3>パスワードを設定する</h3><p>「Password」欄にパスワードを入力します。15文字以上、または数字と小文字を含む8文字以上が目安です。他のサービスとの使い回しは避けましょう。</p></div></li>
+        <li><div class="sb"><h3>ユーザー名を決める</h3><p>「Username」欄に半角英数字とハイフンでユーザー名を入力します。ユーザー名は <code>github.com/ユーザー名</code> というURLになり、作品の公開先としても使われるので、長く使える名前にしましょう。すでに使われている名前の場合は赤字で警告が出ます。</p></div></li>
+        <li><div class="sb"><h3>メール配信の選択と送信</h3><p>製品アップデートのメールを受け取るかを選び（不要ならチェックを外す）、「Continue」または「Create account」をクリックします。</p></div></li>
+        <li><div class="sb"><h3>人間であることの確認</h3><p>パズル形式の認証（画像の向き合わせなど）が表示されたら、画面の指示に従って解きます。</p></div></li>
+        <li><div class="sb"><h3>メールの確認コードを入力する</h3><p>登録したメールアドレスに届いた数字のコード（launch code）を入力します。届かない場合は迷惑メールフォルダを確認し、必要なら再送信します。</p></div></li>
+        <li><div class="sb"><h3>初期設定とプランの選択</h3><p>チーム人数などの質問が出たら「Just me」を選ぶかスキップしてOKです。プラン選択では「Continue for free」を選ぶと無料プランで使い始められます。ダッシュボードが表示されたら完了です。</p></div></li>
+      </ol>
+      <h2 class="after-steps">ポイント</h2>
+      <ul class="points">
+        <li>メールアドレスの確認（手順7）を済ませないと、リポジトリの作成などの基本操作ができません。必ず最後まで進めましょう。</li>
+        <li>登録後は<strong>二要素認証（2FA）</strong>の設定をおすすめします。右上のアイコン →「Settings」→「Password and authentication」から設定できます。</li>
+        <li>右上のアイコン →「Settings」→「Public profile」で、表示名・自己紹介（Bio）・アイコン画像を設定できます。</li>
+      </ul>
+      <p class="finish" data-finish hidden>第1章の手順がすべて完了しました。</p>
+      <div class="pager">
+        <a href="#intro"><small>前へ</small>はじめに</a>
+        <a class="next" href="#ch2"><small>次へ</small>第2章 Vercelのアカウントを作る</a>
+      </div>
+    </section>
+
+    <!-- 第2章 -->
+    <section id="ch2" class="page" data-view data-chapter data-title="第2章 Vercelのアカウントを作る">
+      <p class="kicker"><span>第2章</span><span>Vercel</span><span class="prog" data-prog></span></p>
+      <h1 tabindex="-1">Vercelのアカウントを作る（GitHub連携）</h1>
+      <p class="intro-p">ここでは、第1章で作ったGitHubアカウントを使ってVercelに登録します（サードパーティーサインアップ）。</p>
+      <div class="steps-bar"><button class="btn-quiet" type="button" data-toggle-all>すべて開く</button></div>
+      <ol class="steps">
+        <li><div class="sb"><h3>Vercelのサインアップ画面を開く</h3><p>ブラウザで <a href="https://vercel.com/signup" target="_blank" rel="noopener">https://vercel.com/signup</a> にアクセスします。事前に同じブラウザでGitHubにログインしておくと、後の手順が短くなります。</p></div></li>
+        <li><div class="sb"><h3>プランの種類を選ぶ</h3><p>個人の学習や作品の公開なら「Hobby」（I'm working on personal projects）を選びます。Hobbyは無料ですが、非商用での利用が前提です。</p></div></li>
+        <li><div class="sb"><h3>名前を入力して進む</h3><p>「Your Name」欄に表示名を入力し、「Continue」をクリックします。名前は後から変更できます。</p></div></li>
+        <li><div class="sb"><h3>「Continue with GitHub」を選ぶ</h3><p>ログイン方法の一覧から「Continue with GitHub」をクリックします。</p></div></li>
+        <li><div class="sb"><h3>GitHubにログインする</h3><p>GitHubのログイン画面が開いたら、GitHubのユーザー名（またはメールアドレス）とパスワードを入力して「Sign in」をクリックします。二要素認証を設定している場合は認証コードも入力します。すでにログイン済みなら、この画面は表示されません。</p></div></li>
+        <li><div class="sb"><h3>Vercelへのアクセスを許可する</h3><p>「Authorize Vercel」の画面で、Vercelが参照する情報を確認し、緑色の「Authorize Vercel」ボタンをクリックします。アドレスバーのURLが <code>github.com</code> であることを確認してから許可しましょう。</p></div></li>
+        <li><div class="sb"><h3>追加の本人確認に対応する</h3><p>電話番号のSMS認証やメールの確認コード入力を求められた場合は、画面の指示に従います。</p></div></li>
+        <li><div class="sb"><h3>ダッシュボードの表示を確認する</h3><p>Vercelのダッシュボードが表示されれば登録完了です。</p></div></li>
+      </ol>
+      <h2 class="after-steps">ポイント</h2>
+      <ul class="points">
+        <li>Hobbyアカウントでは、1つのVercelアカウントに連携できるGitHubアカウントは1つだけです。</li>
+        <li>Hobbyプランでデプロイできるのは自分のリポジトリだけです。他の人のリポジトリ（共同編集者として参加しているものを含む）は公開できません。</li>
+        <li>仕事や受託案件など商用で使う場合は、有料の「Pro」プランが必要です。</li>
+      </ul>
+      <p class="finish" data-finish hidden>第2章の手順がすべて完了しました。</p>
+      <div class="pager">
+        <a href="#ch1"><small>前へ</small>第1章 GitHubのアカウントを作る</a>
+        <a class="next" href="#ch3"><small>次へ</small>第3章 Google AI Studioを使い始める</a>
+      </div>
+    </section>
+
+    <!-- 第3章 -->
+    <section id="ch3" class="page" data-view data-chapter data-title="第3章 Google AI Studioを使い始める">
+      <p class="kicker"><span>第3章</span><span>Google AI Studio</span><span class="prog" data-prog></span></p>
+      <h1 tabindex="-1">Google AI Studioを使い始める</h1>
+      <p class="intro-p">Google AI Studioは、Googleの生成AI「Gemini」をブラウザ上で無料で試せるサービスです。専用のアカウント登録はなく、Googleアカウントでログインするだけで使い始められます。</p>
+      <div class="steps-bar"><button class="btn-quiet" type="button" data-toggle-all>すべて開く</button></div>
+      <ol class="steps">
+        <li><div class="sb"><h3>Googleアカウントを用意する</h3><p>持っていない場合は、先に <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">https://accounts.google.com/signup</a> で作成します。大学や会社のGoogleアカウントは、管理者によって利用が制限されている場合があります。</p></div></li>
+        <li><div class="sb"><h3>Google AI Studioにアクセスする</h3><p>ブラウザで <a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a> を開きます。紹介ページが表示された場合は「Get started」や右上の「ログイン」をクリックします。</p></div></li>
+        <li><div class="sb"><h3>Googleアカウントでログインする</h3><p>使いたいGoogleアカウントを選び、必要に応じてパスワードや二段階認証を入力します。複数のアカウントを持っている場合は、右上のアイコンでどのアカウントでログインしているか確認しましょう。</p></div></li>
+        <li><div class="sb"><h3>利用規約に同意する</h3><p>初回アクセス時に、Googleの利用規約とGemini APIの追加利用規約への同意を求める画面が表示されます。必須のチェックボックスにチェックを入れ、「同意する（I agree / Continue）」をクリックします。利用は18歳以上が条件です。</p></div></li>
+        <li><div class="sb"><h3>プレイグラウンドで動作を確認する</h3><p>プロンプトの入力画面が開けば準備完了です。入力欄に「自己紹介を3行で書いて」など短い指示を入れて実行し、返事が返ってくるか確認しましょう。</p></div></li>
+        <li><div class="sb"><h3>（必要に応じて）APIキーを発行する</h3><p>左メニューの「Get API key」（または <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">https://aistudio.google.com/apikey</a> ）を開き、「Create API key」をクリックします。初回はGoogle Cloudのプロジェクトを自動で作成させればOKです。表示されたキーはすぐにコピーし、安全な場所に保管します。</p></div></li>
+      </ol>
+      <h2 class="after-steps">ポイント：APIキーの取り扱い</h2>
+      <div class="warn">
+        APIキーは「自分のアカウントでAIを使うための鍵」です。他人に知られると、勝手に使われて無料枠を使い切られたり、課金が発生したりするおそれがあります。
+        <ul class="points">
+          <li>コードの中に直接書き込まない</li>
+          <li>公開リポジトリにアップロードしない</li>
+          <li>他人に送らない、画面共有で映さない</li>
+          <li>使わなくなったキーは削除する</li>
+        </ul>
+      </div>
+      <p class="finish" data-finish hidden>第3章の手順がすべて完了しました。</p>
+      <div class="pager">
+        <a href="#ch2"><small>前へ</small>第2章 Vercelのアカウントを作る</a>
+        <a class="next" href="#ch4"><small>次へ</small>第4章 Google AI Studioでアプリを作る</a>
+      </div>
+    </section>
+
+    <!-- 第4章 -->
+    <section id="ch4" class="page" data-view data-chapter data-title="第4章 Google AI Studioでアプリを作る">
+      <p class="kicker"><span>第4章</span><span>Google AI Studio</span><span class="prog" data-prog></span></p>
+      <h1 tabindex="-1">Google AI Studioでアプリを作る（Buildモード）</h1>
+      <div class="steps-bar"><button class="btn-quiet" type="button" data-toggle-all>すべて開く</button></div>
+      <ol class="steps">
+        <li><div class="sb"><h3>BuildからNew appを開く</h3><p>Google AI Studioにログインした状態で、左のサイドバーの「Build」をクリックし、「New app」を選びます。画面中央に、作りたいアプリを説明する入力欄が表示されます。</p></div></li>
+        <li><div class="sb"><h3>作りたいアプリを言葉で伝える</h3><p>入力欄に、アプリの「目的」「使う人」「主な機能」「画面の雰囲気」を日本語で書きます。入力欄の「＋」から参考画像などを追加することもできます。</p>
+          <div class="prompt">
+            <div class="prompt-h"><span>プロンプトの例</span><button class="copy" type="button" data-copy="#prompt-ex">コピー</button></div>
+            <p id="prompt-ex">写真をアップロードすると、Geminiが料理名と材料を推測して表示するレシピアプリを作ってください。スマートフォンで見やすい、明るいデザインにしてください。</p>
+          </div>
+        </div></li>
+        <li><div class="sb"><h3>必要なら機能を選ぶ</h3><p>入力欄の近くに、アプリに組み込む機能（画像生成、音声、検索、地図など）を選べるボタンが並んでいます。迷ったら、最初は何も選ばずに進めて大丈夫です。</p></div></li>
+        <li><div class="sb"><h3>「Build」をクリックして生成する</h3><p>入力欄右下の「Build」（または送信アイコン）をクリックします。左側のチャット欄にAIの作業内容が表示され、数十秒〜数分で右側に動くアプリのプレビューが表示されます。</p></div></li>
+        <li><div class="sb"><h3>プレビューで動作を確かめる</h3><p>右側の「Preview」タブで、実際にボタンを押したり画像を入れたりして操作します。「Code」タブに切り替えると、生成されたファイルとコードを確認できます。エラーが出たら、表示される修正ボタン（Auto-fixなど）を押すか、チャットでエラーの内容を伝えます。</p></div></li>
+        <li><div class="sb"><h3>チャットで修正を重ねる</h3><p>左のチャット欄に「ボタンを大きくして」「履歴を保存する機能を追加して」のように、変えたいことを1つずつ伝えます。プレビュー上の場所を直接指定して指示できる注釈モード（Annotate）を使うと、デザインの調整がしやすくなります。</p></div></li>
+        <li><div class="sb"><h3>保存・共有する</h3><p>アプリは自動でAI Studio内に保存され、Build画面の「Your apps」からいつでも開き直せます。</p></div></li>
+      </ol>
+      <h2 class="after-steps">ポイント</h2>
+      <ul class="points">
+        <li>指示は<strong>一度にたくさん書くより、1つずつ</strong>伝えるほうがうまくいきやすいです。</li>
+        <li>思い通りにならないときは、「何が」「どうなっていて」「どうしてほしいか」を具体的に伝えましょう。</li>
+        <li>Buildモードは無料で試せ、クレジットカードの登録は不要です。なお、AI Studio内の「Deploy」から使えるGoogle Cloud Runでの公開は有料になる場合があります。この教材では、GitHubとVercelを使って無料で公開します。</li>
+      </ul>
+      <p class="finish" data-finish hidden>第4章の手順がすべて完了しました。</p>
+      <div class="pager">
+        <a href="#ch3"><small>前へ</small>第3章 Google AI Studioを使い始める</a>
+        <a class="next" href="#ch5"><small>次へ</small>第5章 アプリをGitHubにアップロードする</a>
+      </div>
+    </section>
+
+    <!-- 第5章 -->
+    <section id="ch5" class="page" data-view data-chapter data-title="第5章 作ったアプリをGitHubにアップロードする">
+      <p class="kicker"><span>第5章</span><span>Google AI Studio → GitHub</span><span class="prog" data-prog></span></p>
+      <h1 tabindex="-1">作ったアプリをGitHubにアップロードする</h1>
+      <div class="steps-bar"><button class="btn-quiet" type="button" data-toggle-all>すべて開く</button></div>
+      <ol class="steps">
+        <li><div class="sb"><h3>Build画面でCodeを開く</h3><p>Google AI Studioの「Build」から対象のアプリを開き、画面右側の「Code」タブに切り替えます。</p></div></li>
+        <li><div class="sb"><h3>ExportからZIPファイルをダウンロードする</h3><p>「Export」（またはダウンロードアイコン）をクリックし、ZIPファイルでダウンロードします。ファイルは通常「ダウンロード」フォルダに保存されます。</p></div></li>
+        <li><div class="sb"><h3>ZIPファイルを解凍する</h3><p>Windowsは右クリック →「すべて展開」、Macはダブルクリックで解凍します。できたフォルダを開き、<code>package.json</code>、<code>index.html</code>、<code>src</code> フォルダなどが入っていることを確認します。</p></div></li>
+        <li><div class="sb"><h3>GitHubでNew repositoryを開く</h3><p><a href="https://github.com" target="_blank" rel="noopener">https://github.com</a> にログインし、右上の「＋」→「New repository」をクリックします。</p></div></li>
+        <li><div class="sb"><h3>リポジトリの設定を入力する</h3>
+          <ul class="sub">
+            <li><strong>Repository name：</strong>シンプルな名前にします。半角英小文字とハイフンだけを使い、日本語やスペースは避けましょう（例：<code>recipe-app</code>）。</li>
+            <li><strong>公開範囲：</strong>公開（Public）または非公開（Private）を選べます。<strong>今回の演習では「Public」を選びます。</strong></li>
+            <li><strong>Add README：</strong>有効にします。</li>
+          </ul>
+        </div></li>
+        <li><div class="sb"><h3>「Create repository」で作成する</h3><p>緑色の「Create repository」をクリックします。README.mdだけが入ったリポジトリ画面が表示されれば成功です。</p></div></li>
+        <li><div class="sb"><h3>Add fileからファイルを追加する</h3><p>リポジトリ画面の「Add file」→「Upload files」を選びます。手順3で解凍したフォルダを開き、<strong>中身をすべて選択</strong>して（Windowsは Ctrl+A、Macは Command+A）アップロード欄にドラッグ＆ドロップします。「choose your files」から選んでも構いません。</p></div></li>
+        <li><div class="sb"><h3>Commit changesで反映する</h3><p>ファイルの読み込みが終わったら、下部のメッセージ欄に「初回アップロード」など変更内容を書き、緑色の「Commit changes」をクリックします。リポジトリのトップに <code>package.json</code> や <code>src</code> などが並んでいれば完了です。</p></div></li>
+      </ol>
+      <h2 class="after-steps">ポイント</h2>
+      <ul class="points">
+        <li><strong>フォルダごとではなく「中身」をアップロードします。</strong>フォルダごと入れると、Vercelで公開するときにうまく動かないことがあります。</li>
+        <li><strong>APIキーが書かれたファイルはアップロードしません。</strong>今回のリポジトリは公開（Public）なので、誰でも中身を見られます。解凍したフォルダに <code>.env</code> や <code>.env.local</code> があり、APIキーが書かれている場合は、そのファイルを除いてアップロードしましょう。</li>
+        <li>ZIPの中に <code>README.md</code> が含まれている場合は、GitHubで作ったREADMEがその内容に置き換わります。問題はありません。</li>
+        <li>ブラウザからのアップロードは、一度におおよそ100ファイル、1ファイル25MBまでです。<code>node_modules</code> フォルダが含まれている場合は除外してください。</li>
+      </ul>
+      <p class="finish" data-finish hidden>第5章の手順がすべて完了しました。</p>
+      <div class="pager">
+        <a href="#ch4"><small>前へ</small>第4章 Google AI Studioでアプリを作る</a>
+        <a class="next" href="#ch6"><small>次へ</small>第6章 リポジトリをVercelで公開する</a>
+      </div>
+    </section>
+
+    <!-- 第6章 -->
+    <section id="ch6" class="page" data-view data-chapter data-title="第6章 GitHubのリポジトリをVercelで公開する">
+      <p class="kicker"><span>第6章</span><span>GitHub → Vercel</span><span class="prog" data-prog></span></p>
+      <h1 tabindex="-1">GitHubのリポジトリをVercelで公開する</h1>
+      <div class="steps-bar"><button class="btn-quiet" type="button" data-toggle-all>すべて開く</button></div>
+      <ol class="steps">
+        <li><div class="sb"><h3>Projectsページから新規作成する</h3><p><a href="https://vercel.com" target="_blank" rel="noopener">https://vercel.com</a> にログインし、「Projects」ページを開きます。右上の「Create New」をクリックし、「Project」を選びます。</p></div></li>
+        <li><div class="sb"><h3>GitHubとの連携を確認する</h3><p>「Import Git Repository」の欄に、自分のGitHubアカウントとリポジトリ一覧が表示されていれば連携済みです。連携ができていない場合は「Add GitHub Account」を選び、GitHubの画面でVercelのアクセスを許可します（「All repositories」または「Only select repositories」を選んで「Install」）。</p></div></li>
+        <li><div class="sb"><h3>公開したいリポジトリを選ぶ</h3><p>一覧から、第5章で作ったリポジトリを探します。リポジトリが表示されない場合は、「Search」欄にリポジトリ名を入力してください。</p></div></li>
+        <li><div class="sb"><h3>「Import」をクリックする</h3><p>対象リポジトリの右側にある「Import」をクリックすると、プロジェクトの設定画面（Configure Project）が開きます。</p></div></li>
+        <li><div class="sb"><h3>Project Nameを入力する</h3><p>「Project Name」に、半角英小文字とハイフンで名前を入力します。この名前は公開URL（例：<code>recipe-app.vercel.app</code>）に使われます。「Framework Preset」は通常自動で判定されるので（AI Studioのアプリなら「Vite」）、そのままで構いません。</p></div></li>
+        <li><div class="sb"><h3>（必要に応じて）環境変数を設定する</h3><p>Geminiを使うアプリの場合は、「Environment Variables」を開き、次のように入力して「Add」をクリックします。</p>
+          <ul class="sub">
+            <li><strong>Key：</strong><code id="env-key">GEMINI_API_KEY</code><button class="copy" type="button" data-copy="#env-key">コピー</button>（アプリの <code>.env.local</code> やREADMEに書かれている名前に合わせる）</li>
+            <li><strong>Value：</strong>第3章で発行したAPIキー</li>
+          </ul>
+        </div></li>
+        <li><div class="sb"><h3>「Deploy」をクリックする</h3><p>「Deploy」をクリックすると公開の準備（ビルド）が始まります。通常は1〜2分ほどで完了します。失敗した場合は、表示されるログの赤いエラー行を確認しましょう。</p></div></li>
+        <li><div class="sb"><h3>公開URLを確認する</h3><p>「Congratulations!」の画面が表示されたら公開完了です。「Continue to Dashboard」からプロジェクト画面を開き、「Domains」に表示されている「〜.vercel.app」のURLをクリックすると、アプリが開きます。このURLを共有すれば、誰でもアプリを使えます。</p></div></li>
+      </ol>
+      <h2 class="after-steps">ポイント</h2>
+      <ul class="points">
+        <li><strong>更新は自動で反映されます。</strong>GitHubのリポジトリに変更をコミットすると、Vercelが自動で再デプロイし、同じURLに新しい内容が反映されます。AI Studioで修正したアプリを再度ZIPでアップロードするだけで更新できます。</li>
+        <li><strong>環境変数を後から追加した場合：</strong>プロジェクトの「Settings」→「Environment Variables」で追加したあと、「Deployments」から最新のデプロイを「Redeploy」しないと反映されません。</li>
+      </ul>
+      <div class="warn">
+        <b>公開アプリのAPIキーに注意</b>
+        AI Studioから書き出したアプリの多くは、ビルド時にAPIキーをブラウザ側のプログラムに埋め込みます。そのため、公開URLを開いた人がキーを読み取れる可能性があります。演習では次の対策をとりましょう。
+        <ul class="points">
+          <li>演習専用のAPIキーを発行し、演習が終わったら削除する</li>
+          <li>Google AI Studioで使用量を定期的に確認する</li>
+        </ul>
+      </div>
+      <p class="finish" data-finish hidden>第6章の手順がすべて完了しました。アプリが公開されました。</p>
+      <div class="pager">
+        <a href="#ch5"><small>前へ</small>第5章 アプリをGitHubにアップロードする</a>
+        <a class="next" href="#check"><small>次へ</small>振り返りチェックリスト</a>
+      </div>
+    </section>
+
+    <!-- 振り返り -->
+    <section id="check" class="page" data-view data-title="振り返りチェックリスト">
+      <p class="kicker"><span>振り返り</span><span class="prog" id="check-prog"></span></p>
+      <h1 tabindex="-1">振り返りチェックリスト</h1>
+      <ul class="checks">
+        <li><label><input type="checkbox" id="c1"><span>GitHubのアカウントを作り、メールアドレスの確認を済ませた</span></label><a href="#ch1">第1章</a></li>
+        <li><label><input type="checkbox" id="c2"><span>GitHubの二要素認証を設定した</span></label><a href="#ch1">第1章</a></li>
+        <li><label><input type="checkbox" id="c3"><span>GitHubアカウントでVercelに登録した（Hobbyプラン）</span></label><a href="#ch2">第2章</a></li>
+        <li><label><input type="checkbox" id="c4"><span>Google AI Studioにログインし、利用規約に同意した</span></label><a href="#ch3">第3章</a></li>
+        <li><label><input type="checkbox" id="c5"><span>Buildモードでアプリを作り、プレビューで動作を確認した</span></label><a href="#ch4">第4章</a></li>
+        <li><label><input type="checkbox" id="c6"><span>アプリをZIPでダウンロードし、GitHubの公開リポジトリにアップロードした</span></label><a href="#ch5">第5章</a></li>
+        <li><label><input type="checkbox" id="c7"><span>APIキーが書かれたファイルをアップロードしていないことを確認した</span></label><a href="#ch5">第5章</a></li>
+        <li><label><input type="checkbox" id="c8"><span>Vercelでデプロイし、公開URLでアプリが動くことを確認した</span></label><a href="#ch6">第6章</a></li>
+        <li><label><input type="checkbox" id="c9"><span>演習終了後に、演習用のAPIキーを削除した</span></label><a href="#ch6">第6章</a></li>
+      </ul>
+      <p class="finish" id="check-finish" hidden>すべての項目を確認しました。お疲れさまでした。</p>
+
+      <h2>参考リンク</h2>
+      <ul class="refs">
+        <li>GitHub Docs「Creating an account on GitHub」<br><a href="https://docs.github.com/" target="_blank" rel="noopener">https://docs.github.com/</a></li>
+        <li>Vercel Docs「Create an Account」<br><a href="https://vercel.com/docs/accounts/create-an-account" target="_blank" rel="noopener">https://vercel.com/docs/accounts/create-an-account</a></li>
+        <li>Google AI for Developers「Build apps in Google AI Studio」<br><a href="https://ai.google.dev/gemini-api/docs/aistudio-build-mode" target="_blank" rel="noopener">https://ai.google.dev/gemini-api/docs/aistudio-build-mode</a></li>
+        <li>Google AI Studio<br><a href="https://aistudio.google.com" target="_blank" rel="noopener">https://aistudio.google.com</a></li>
+      </ul>
+
+      <div class="saved">
+        <span>進捗はお使いのブラウザにだけ保存されます。</span>
+        <button class="btn-quiet" type="button" id="reset">進捗をリセット</button>
+        <span id="reset-ask" hidden>すべての進捗を消しますか？
+          <button class="btn-quiet" type="button" id="reset-yes">消す</button>
+          <button class="btn-quiet" type="button" id="reset-no">やめる</button>
+        </span>
+      </div>
+      <div class="pager">
+        <a href="#ch6"><small>前へ</small>第6章 リポジトリをVercelで公開する</a>
+        <a class="next" href="#home"><small>戻る</small>ロードマップ</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span>画面の表示名やボタンの位置は、サービスの更新で変わることがあります。</span>
+  <span>© iCoRPプロジェクト</span>
+</footer>
+
+<dialog id="terms" aria-labelledby="terms-h">
+  <div class="dh">
+    <h2 id="terms-h">用語集</h2>
+    <button class="btn-quiet" type="button" id="terms-close">閉じる</button>
+  </div>
+  <dl class="terms" id="terms-body"></dl>
+</dialog>
+
+<div id="term-pop" popover="auto" role="tooltip"><strong></strong><p></p></div>
+
+</body>
+</html>
